@@ -1,0 +1,30 @@
+# ================================
+# notification-service
+# ================================
+server:
+  http_port: "2222"
+  grpc_port: 5051
+  timeout_ms: 5000
+
+kafka:
+  brokers:
+    - "kafka:9092"
+  group: "notification-service-group"
+  matching_topic: "matching-events"
+  order_topic: "match-results"
+  driver_topic: "notification.driver.assignment"
+  cancel_topic: "notification.cancel.events"
+
+mqtt:
+  broker: "tcp://mqtt-broker:1883"
+  driver_topic: "ui/driver/notification"
+  passenger_topic: "ui/passenger/notification"
+  secure: false
+
+redis:
+  url: "redis:6379"
+  password: ""
+  db: 0
+  ttl: "30s"
+  keys:
+    notification_prefix: "notification:"

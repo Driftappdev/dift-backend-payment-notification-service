@@ -1,0 +1,21 @@
+﻿//go:build libpackage_external
+// +build libpackage_external
+
+package wrapper
+
+import (
+	gologmid "github.com/diftappdev/libpackage/logmid"
+	"net/http"
+)
+
+type LogMiddlewareConfig = gologmid.Config
+type HTTPLogField = gologmid.Field
+type HTTPLogger = gologmid.Logger
+
+func NewHTTPLogMiddleware(cfg LogMiddlewareConfig) func(http.Handler) http.Handler {
+	return gologmid.New(cfg)
+}
+func NewHTTPRecovery(logger HTTPLogger, extraFields ...HTTPLogField) func(http.Handler) http.Handler {
+	return gologmid.Recovery(logger, extraFields...)
+}
+
